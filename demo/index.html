@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoiceKit - Zero Config Demo</title>
+    <style>
+        :root { --primary: #6366f1; --bg: #0f172a; }
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--bg);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            text-align: center;
+            background: rgba(255,255,255,0.05);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+        }
+        h1 { margin: 0 0 2rem; font-weight: 300; letter-spacing: -1px; }
+        #timer-box { margin-bottom: 2rem; }
+        input[type="text"] {
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            background: #0f172a;
+            color: white;
+            width: 220px;
+            font-size: 1rem;
+        }
+        button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.9rem 1.8rem;
+            font-size: 1rem;
+            border-radius: 12px;
+            cursor: pointer;
+            margin: 0.4rem;
+            transition: all 0.2s;
+            box-shadow: 0 4px 15px rgba(99,102,241,0.3);
+        }
+        button:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(99,102,241,0.5); }
+        button:active { transform: scale(0.95); }
+        .voicekit-active { outline: 3px solid #fff; outline-offset: 3px; }
+        #status { margin-top: 1.5rem; color: #64748b; font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>VoiceKit Demo</h1>
+
+    <div id="timer-box">
+        <input type="text" id="duration" placeholder="Duration (e.g. 10 mins)" />
+    </div>
+
+    <div>
+        <button onclick="startTimer()">Start Timer</button>
+        <button onclick="stopTimer()">Stop Timer</button>
+        <button id="reset-btn" onclick="resetSettings()">Reset Settings</button>
+    </div>
+
+    <div id="status">Ready for commands...</div>
+</div>
+
+<!-- App Logic -->
+<script>
+    function updateStatus(msg) {
+        document.getElementById('status').innerText = msg;
+    }
+    function startTimer() {
+        const time = document.getElementById('duration').value || 'default duration';
+        updateStatus('⏱ Timer started for ' + time + '!');
+    }
+    function stopTimer() {
+        updateStatus('⏹ Timer stopped.');
+    }
+    function resetSettings() {
+        document.getElementById('duration').value = '';
+        updateStatus('🔄 Settings reset.');
+    }
+</script>
+
+<!-- VoiceKit — one line, zero config -->
+<script src="../dist/voicekit.bundle.js"></script>
+<script>
+    // Optional: enable debug mode to see indexed actions in console
+    VoiceKit.init({ debug: true });
+</script>
+
+</body>
+</html>

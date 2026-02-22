@@ -1,0 +1,7 @@
+{
+  "name": "voicekit-sdk",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Zero-config voice and chat intent SDK for web apps",
+  "dependencies": {}
+}
